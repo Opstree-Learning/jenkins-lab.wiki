@@ -5,7 +5,7 @@ In this lab we will explore 2 ways of installing Jenkins:
 - Uninstall Jenkins.
 - Install Jenkins using docker.
 
-### Installation on Linux(Debian) system
+### Installation on Linux(Debian) System
 
 First, add the repository
 
@@ -28,14 +28,19 @@ sudo apt update
 Install the Jenkins
 
 ```shell
-sudo apt install Jenkins
+sudo apt install jenkins
 ```
 
 Start the Jenkins service
 
 ```shell
-sudo systemctl start Jenkins
+sudo systemctl start jenkins
 ```
 
 Access the service on http://<server_ip>:8080
 
+### Removing Jenkins from Linux(Debian) System
+
+```shell
+sudo apt-get remove jenkins
+```
