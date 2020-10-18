@@ -4,7 +4,11 @@ In this lab we will explore installing Jenkins:
 - Install Jenkins using the apt package manager.
 - Uninstall Jenkins.
 
-**Jenkins has a dependency on Java, please check if it is installed or not**
+**Jenkins has a dependency on Java, please check if it is installed or not. If it is not installed install it by**
+
+```shell
+sudo apt install default-jre
+```
 
 ### Installation on Linux(Debian) System
 
@@ -57,6 +61,14 @@ The next screen presents the option of installing suggested plugins or selecting
 We’ll click the Install suggested plugins option, which will immediately begin the installation process:
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins_plugin_install_two.png)
+
+## Installing Maven
+
+Maven needs to be installed for further tasks
+
+```shell
+sudo apt install maven
+```
 
 ## Advanced/Optional
 
