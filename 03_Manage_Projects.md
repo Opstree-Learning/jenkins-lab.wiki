@@ -41,7 +41,7 @@ In this lab we will explore how we can manage Project in Jenkins :
 
 - Go to the configure option of the Jenkins job
 
-![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-options.png)
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-now.png)
 
 - Disable the "Build periodically" option first.
 
