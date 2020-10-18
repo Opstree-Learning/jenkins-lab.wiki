@@ -4,15 +4,17 @@ In this lab we will explore installing Jenkins:
 - Install Jenkins using the apt package manager.
 - Uninstall Jenkins.
 
+**Jenkins has a dependency on Java, please check if it is installed or not**
+
 ### Installation on Linux(Debian) System
 
-First, add the key for jenkins
+First, add the key for Jenkins
 
 ```shell
 wget -q -O - http://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
 ```
 
-Then add the repository to debian source list
+Then add the repository to Debian source list
 
 ```shell
 sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
