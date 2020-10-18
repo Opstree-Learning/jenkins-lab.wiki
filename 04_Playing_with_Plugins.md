@@ -3,6 +3,7 @@
 In this lab we will explore various plugins of Jenkins :
 
 - Create a day1 folder and move all your projects to that folder.
+- Create a Maven type job to compile your project.
 - Install Build Monitor view plugin to view the status of various jobs in one single place.
 - Install Monitoring Plugin to visualize the health of Jenkins.
 
@@ -15,3 +16,33 @@ In this lab we will explore various plugins of Jenkins :
 - Go to all jobs which we have created till now and click on the down arrow on the right side of the job and select "Move" and provide the path of the new folder
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-job-move.png)
+
+### Configuring a Maven Job
+
+- Go to Manage Jenkins > Manage Plugins and click on the available tab.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-plugin-available.png)
+
+- Search for maven-plugin and install it without restart
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-integration.png)
+
+- Once the installation is done, restart Jenkins by URL.
+
+http://your_jenkins_url:8080/restart
+
+- Create a new job with the name <team_name>-maven-project-plugin and click on the maven project job type
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-project.png)
+
+- Go under the "Source Code Management" and select the Git option and provide the repository URL of the worked repo.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-source-code-management.png)
+
+- Go to the "Build" section and change the values of Root POM to `SampleJavaWebApp/pom.xml` and "Goal and options" to `clean package`
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-goal.png)
+
+- Click on the "Build Now" option of the Job.
+
+**Compare the previous Freestyle Job for Maven and Maven Project Job**
