@@ -71,17 +71,31 @@ In this lab we will explore how we can manage Project in Jenkins :
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-now.png)
 
-- After that, create a new job with the name <team_name>-maven-project and click on the maven project job type
+- After that, create a new job with the name <team_name>-maven-project and click on the Freestyle project job type
 
-![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-project.png)
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-project-freestyle.png)
 
-- Go to the "Build" section and change the values of Root POM to `SampleJavaWebApp/pom.xml` and "Goal and options" to `clean package`
+- In the "General" click on the "Advanced" section
 
-![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-goal.png)
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-general-advances.png)
 
-- Once these changes are done, click on the "Advanced" button and check "Use Custom Workspace" and provide the workspace location `/tmp/<team_name>`.
+- After that enable the check on "Custom Workspace" and provide the path of your workspace like:-
 
-![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-custom-workspace.png)
+```
+/tmp/<team_name>
+```
+
+- Go to the Build Section of the job and select the Execute shell.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-step.png)
+
+- Paste the snippet in Execute Shell block
+
+```shell
+cd SampleJavaWebApp; mvn clean package
+```
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-execute-shell.png)
 
 - Go to the previous job "<team_name>-checkout" and click on Configure. Then go the "Post-Build Actions" and click on "Build other projects".
 
