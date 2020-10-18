@@ -150,10 +150,10 @@ cd SampleJavaWebApp; mvn clean package
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-paramaters.png)
 
-- Click on "Git Parameter" and provide the name "BRANCH_NAME" and parameter type "Branch" and Default value "master"
+- Click on "String Parameter" and provide the name "BRANCH_NAME" and Default value "master"
 
-![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-git-parameter.png)
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-branch-string-paramater.png)
 
-- Click on the "Build with Parameters" and then you will see all the branches present in the repo.
+- Click on the "Build with Parameters" and build the job.
 
-![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-with-parms-branch.png)
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-string-build-with-parameters.png)
