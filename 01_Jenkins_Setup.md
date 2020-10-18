@@ -1,7 +1,7 @@
 ## Jenkins Setup
 
-In this lab we will explore 2 ways of installing Jenkins:
-- Install Jenkins using apt package manager.
+In this lab we will explore installing Jenkins:
+- Install Jenkins using the apt package manager.
 - Uninstall Jenkins.
 
 ### Installation on Linux(Debian) System
