@@ -50,3 +50,43 @@ In this lab we will explore how we can manage Project in Jenkins :
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-poll-scm.png)
 
 - Save the job and go to the forked repo. Add a blank line in the README.md file and wait if the job gets triggered by itself or not.
+
+### Downstream Maven Project
+
+- Go to the configure option of the Jenkins job of existing job
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-now.png)
+
+- In the "General" click on the "Advanced" section
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-general-advances.png)
+
+- After that enable the check on "Custom Workspace" and provide the path of your workspace like:-
+
+```
+/tmp/<team_name>
+```
+
+- Then save and run the job by clicking on the "Build Now" option.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-now.png)
+
+- After that, create a new job with the name <team_name>-maven-project and click on the maven project job type
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-project.png)
+
+- Go to the "Build" section and change the values of Root POM to `SampleJavaWebApp/pom.xml` and "Goal and options" to `clean package`
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-goal.png)
+
+- Once these changes are done, click on the "Advanced" button and check "Use Custom Workspace" and provide the workspace location `/tmp/<team_name>`.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-custom-workspace.png)
+
+- Go to the previous job "<team_name>-checkout" and click on Configure. Then go the "Post-Build Actions" and click on "Build other projects".
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-post-build-action.png)
+
+- Provide the name of the Maven Jenkins project like - <team_name>-maven-project. Then save and run the job
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-post-build-job.png)
