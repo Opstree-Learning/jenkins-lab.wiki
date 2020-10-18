@@ -79,7 +79,7 @@ In this lab we will explore how we can manage Project in Jenkins :
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-goal.png)
 
-- Once these changes are done, click on "Advanced" button and check "Use Custom Workspace" and provide the workspace location `/tmp/<team_name>`.
+- Once these changes are done, click on the "Advanced" button and check "Use Custom Workspace" and provide the workspace location `/tmp/<team_name>`.
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-custom-workspace.png)
 
@@ -98,7 +98,7 @@ In this lab we will explore how we can manage Project in Jenkins :
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-job.png)
 
-- Go to the "Post-build Actions" and add post-build action
+- Go to the "Post-build Actions" and add a post-build action
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-post-action.png)
 
@@ -123,3 +123,23 @@ In this lab we will explore how we can manage Project in Jenkins :
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-downstream.png)
 
 - Click on the "Build Now" option of "<team_name>-checkout" job
+
+### Build History Changes
+
+- Go and configure the all jobs "<team_name>-checkout", "<team_name>-maven-project" and "<team_name>-workspace-cleanup" and under the "General Section" click on the "Discard old builds" 
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-discard-old-build.png)
+
+### Branch as a Parameter modifications
+
+- Go and configure the <team_name>-checkout job and under the "General Section" click on the "This project is parameterised".
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-paramaters.png)
+
+- Click on "Git Parameter" and provide the name "BRANCH_NAME" and parameter type "Branch" and Default value "master"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-git-parameter.png)
+
+- Click on the "Build with Parameters" and then you will see all the branches present in the repo.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-with-parms-branch.png)
