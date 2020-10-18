@@ -53,7 +53,7 @@ In this lab we will explore how we can manage Project in Jenkins :
 
 ### Downstream Maven Project
 
-- Go to the configure option of the Jenkins job of existing job
+- Go to the configure option of the Jenkins job of existing job "<team_name>-checkout"
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-now.png)
 
@@ -79,7 +79,7 @@ In this lab we will explore how we can manage Project in Jenkins :
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-goal.png)
 
-- Once these changes are done, click on the "Advanced" button and check "Use Custom Workspace" and provide the workspace location `/tmp/<team_name>`.
+- Once these changes are done, click on "Advanced" button and check "Use Custom Workspace" and provide the workspace location `/tmp/<team_name>`.
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-maven-custom-workspace.png)
 
@@ -90,3 +90,36 @@ In this lab we will explore how we can manage Project in Jenkins :
 - Provide the name of the Maven Jenkins project like - <team_name>-maven-project. Then save and run the job
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-post-build-job.png)
+
+
+### Workspace Cleanup Downstream Job
+
+- Create a new job with the name <team_name>-workspace-cleanup and click on the freestyle project job type
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-job.png)
+
+- Go to the "Post-build Actions" and add post-build action
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-post-action.png)
+
+- Click on "Delete workspace when build is done"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-action.png)
+
+- In the "General" click on the "Advanced" section
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-general-advances.png)
+
+- After that enable the check on "Custom Workspace" and provide the path of your workspace like:-
+
+```
+/tmp/<team_name>
+```
+
+- Save the Job
+
+- Once the changes are done go to the "<team_name>-checkout" job and go to the "Post-build Actions" and provide the name of the cleanup job with a comma "<team_name>-workspace-cleanup" and then save the job.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-workspace-cleanup-downstream.png)
+
+- Click on the "Build Now" option of "<team_name>-checkout" job
