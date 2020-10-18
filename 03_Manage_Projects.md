@@ -36,3 +36,17 @@ In this lab we will explore how we can manage Project in Jenkins :
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-console-output-ball.png)
 
 - Also, you can wait for 5 minutes and see if the job is triggered by itself or not.
+
+### Jenkins Job modification to run only when a new commit is made
+
+- Go to the configure option of the Jenkins job
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-options.png)
+
+- Disable the "Build periodically" option first.
+
+- Then go to the "Build Triggers" section and select the "Poll SCM" option and provide the cron expression for every 5 minutes
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-poll-scm.png)
+
+- Save the job and go to the forked repo. Add a blank line in the README.md file and wait if the job gets triggered by itself or not.
