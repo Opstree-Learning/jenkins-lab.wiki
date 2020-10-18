@@ -3,17 +3,16 @@
 In this lab we will explore 2 ways of installing Jenkins:
 - Install Jenkins using apt package manager.
 - Uninstall Jenkins.
-- Install Jenkins using docker.
 
 ### Installation on Linux(Debian) System
 
-First, add the repository
+First, add the key for jenkins
 
 ```shell
 wget -q -O - http://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
 ```
 
-Then add the key
+Then add the repository to debian source list
 
 ```shell
 sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
@@ -39,11 +38,25 @@ sudo systemctl start jenkins
 
 Access the service on http://<server_ip>:8080
 
-### Removing Jenkins from Linux(Debian) System
+You should see the Unlock Jenkins screen, which displays the location of the initial password:
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/unlock-jenkins.png)
+
+In the terminal window, use the cat command to display the password:
 
 ```shell
-sudo apt-get remove jenkins
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
+
+The next screen presents the option of installing suggested plugins or selecting specific plugins:
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/customize_jenkins_screen_two.png)
+
+We’ll click the Install suggested plugins option, which will immediately begin the installation process:
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins_plugin_install_two.png)
+
+## Advanced/Optional
 
 ### Installing Jenkins using Docker
 
