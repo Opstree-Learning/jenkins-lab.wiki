@@ -46,3 +46,26 @@ http://your_jenkins_url:8080/restart
 - Click on the "Build Now" option of the Job.
 
 **Compare the previous Freestyle Job for Maven and Maven Project Job**
+
+### Installing Build Monitor Plugin
+
+- Go to Manage Jenkins > Manage Plugins and click on the available tab.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-plugin-available.png)
+
+- Search for build-monitor-plugin and install it without restart
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-monitor.png)
+
+- Once the installation is done, restart Jenkins by URL.
+
+http://your_jenkins_url:8080/restart
+
+- Click on the new view tab and create a new view with the name "<team_name>-build-monitor"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-monitor-view.png)
+
+- Select the jobs created by you and save the view and you will get a view like this
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-monitor-dashboard.png)
+
