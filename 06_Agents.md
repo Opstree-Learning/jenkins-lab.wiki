@@ -37,13 +37,13 @@ ssh-keygen
 - Add the public to the authorized_keys file using the following command.
 
 ```shell
-cat id_rsa.pub > ~/.ssh/authorized_keys
+cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
 ```
 
 - Now, copy the contents of the private key to the clipboard.
 
 ```shell
-cat id_rsa
+cat ~/.ssh/id_rsa
 ```
 
 - Go to jenkins dashboard –> credentials –> Global credentials –> add credentials , select and enter all the credentials as shown below and click ok.
@@ -63,4 +63,16 @@ cat id_rsa
 - Enter the details as shown in the image below and save it. Change the values accordingly
 
 ![](https://devopscube.com/wp-content/uploads/2016/04/3-1.png)
+
+### Restricting slave for one job at a time.
+
+- Go to Manage Jenkins > Manage, Nodes and Clouds and select the slave which we have added
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slaves.png)
+
+- Click on the Configure button on the left-hand side
+
+- Check the "# of executors" value should be 1
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slave-executors.png)
 
