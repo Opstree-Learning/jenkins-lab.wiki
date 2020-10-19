@@ -91,3 +91,11 @@ http://your_jenkins_url:8080/monitoring
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-monitoring-dashboard.png)
 
+### Invoke Jenkins Job with REST API
+
+- For invoking the Jenkins job using REST API, there is a service already present in Jenkins which is called "Remote Access API" and let's call our checkout job by `curl` command
+
+```shell
+curl http://your_jenkins_url:8080/job/day1/job/tony-stark-checkout/build \
+    --user USER:PASSWORD
+```
