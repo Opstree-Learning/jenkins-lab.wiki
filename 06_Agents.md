@@ -102,3 +102,42 @@ echo "${NODE_NAME}"
 - Change the availability settings like this
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slave-uptime.png)
+
+## Advance
+
+### EC2 Agent as slave Jenkins
+
+- We have to install the "ec2" plugin in Jenkins. Go to Manage Jenkins > Manage Plugins and click on the available tab.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/raw/master/screenshots/jenkins-plugin-available.png)
+
+- Search for ec2 and install it without restart
+
+- Once the installation is done, restart Jenkins by URL
+
+http://your_jenkins_url:8080/restart
+
+- Add IAM role to Jenkins EC2 instance for access to AWS
+
+- Import the keypair in the AWS account which we have created above
+
+- Go to Manage Jenkins > Manage, Nodes and Clouds and click on Configure Clouds > Amazon EC2
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-ec2-slave.png)
+
+- Create a freestyle job with the name "Dynamic Slave"
+
+- Go to Build and add step "Execute Shell"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slave-execute-shell.png)
+
+- Paste this snippet in the "Execute Shell" block
+
+```shell
+#!/bin/bash
+echo "${NODE_NAME}"
+```
+
+- Restrict Jenkins to new cloud slave of EC2, like this
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-ec2-restrict.png)
