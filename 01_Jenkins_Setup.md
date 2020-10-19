@@ -15,6 +15,7 @@ sudo apt install default-jdk
 First, add the key for Jenkins
 
 ```shell
+ wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
 wget -q -O - http://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
 ```
 
