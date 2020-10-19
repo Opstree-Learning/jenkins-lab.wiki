@@ -7,4 +7,60 @@ In this lab we will explore how we can add & configure agent:
 - Create a Jenkins Job that should read print the name of Agent on which that job is executing.
 - Ensure that if Jenkins's job would be run between 9 am-6 pm then only it should be executed on the newly added node, else on the master node.
 - Add another EC2 agent that should create a server when a Jenkins job needs to be executed.
- 
+
+## Pre-requisites
+
+You need to do the following in the slave machines before adding it to the master.
+
+- Java should be installed on your slave machine.
+
+### Adding Jenkins Slave
+
+- Create a <team_name> user and a password using the following command on Jenkins slave
+
+```shell
+sudo adduser <team_name> --shell /bin/bash
+```
+
+- Login to the slave server as a <team_name> user
+
+```shell
+mkdir ~/.ssh && cd ~/.ssh
+```
+
+- Create an ssh key pair using the following command. Press enter for all the defaults when prompted.
+
+```shell
+ssh-keygen
+```
+
+- Add the public to the authorized_keys file using the following command.
+
+```shell
+cat id_rsa.pub > ~/.ssh/authorized_keys
+```
+
+- Now, copy the contents of the private key to the clipboard.
+
+```shell
+cat id_rsa
+```
+
+- Go to jenkins dashboard –> credentials –> Global credentials –> add credentials , select and enter all the credentials as shown below and click ok.
+
+![](https://devopscube.com/wp-content/uploads/2016/04/6.png)
+
+- Head over to Jenkins dashboard –> Manage Jenkins –> Manage Nodes
+
+- Select new node option
+
+![](https://devopscube.com/wp-content/uploads/2016/04/1-1.png)
+
+- Give it a name, select the “permanent agent” option, and click ok.
+
+![](https://devopscube.com/wp-content/uploads/2016/04/2-1.png)
+
+- Enter the details as shown in the image below and save it. Change the values accordingly
+
+![](https://devopscube.com/wp-content/uploads/2016/04/3-1.png)
+
