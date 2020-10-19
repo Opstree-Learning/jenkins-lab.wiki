@@ -7,7 +7,7 @@ In this lab we will explore installing Jenkins:
 **Jenkins has a dependency on Java, please check if it is installed or not. If it is not installed install it by**
 
 ```shell
-sudo apt install default-jre
+sudo apt install default-jdk
 ```
 
 ### Installation on Linux(Debian) System
