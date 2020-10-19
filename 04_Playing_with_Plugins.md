@@ -99,3 +99,29 @@ http://your_jenkins_url:8080/monitoring
 curl http://your_jenkins_url:8080/job/day1/job/tony-stark-checkout/build \
     --user USER:PASSWORD
 ```
+
+### Git Branches Dynamic Fetch
+
+- Go to Manage Jenkins > Manage Plugins and click on the available tab.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-plugin-available.png)
+
+- Search for git-parameter and install it without restart
+
+![](https://github.com/Opstree-Learning/jenkins-lab/raw/master/screenshots/jenkins-git-parameter-plugin.png)
+
+- Once the installation is done, restart Jenkins by URL.
+
+http://your_jenkins_url:8080/restart
+
+- Go and configure the <team_name>-checkout job and under the "General Section" click on the "This project is parameterised" and remove the existing string parameter
+
+![](https://github.com/Opstree-Learning/jenkins-lab/raw/master/screenshots/jenkins-paramaters.png)
+
+- Click on "Git Parameter" and provide the name "BRANCH_NAME", Parameter type "Branch" and Default value "master"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-git-parameter.png?raw=true)
+
+- Click on the "Build with Parameters" and build the job. You will see all the remote branches listed.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-with-parms-branch.png?raw=true)
