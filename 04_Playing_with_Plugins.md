@@ -6,6 +6,8 @@ In this lab we will explore various plugins of Jenkins :
 - Create a Maven type job to compile your project.
 - Install Build Monitor view plugin to view the status of various jobs in one single place.
 - Install Monitoring Plugin to visualize the health of Jenkins.
+- Update Job to be invoked via REST API.
+- Also enable the capability to fetch the branches dynamically.
 
 ### Create a folder using the Folder plugin
 
@@ -68,4 +70,24 @@ http://your_jenkins_url:8080/restart
 - Select the jobs created by you and save the view and you will get a view like this
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-monitor-dashboard.png)
+
+### Installing Monitoring Plugin
+
+- Go to Manage Jenkins > Manage Plugins and click on the available tab.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-plugin-available.png)
+
+- Search for build-monitor-plugin and install it without restart
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-monitoring-plugin-install.png)
+
+- Once the installation is done, restart Jenkins by URL.
+
+http://your_jenkins_url:8080/restart
+
+- Open the monitoring URL which is
+
+http://your_jenkins_url:8080/monitoring
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-monitoring-dashboard.png)
 
