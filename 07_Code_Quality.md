@@ -5,7 +5,7 @@ In this lab we will explore how we can implement Continuous Integration using Je
 - Create a Jenkins job that will kick start the CI process if a commit is made
 - Add a downstream Jenkins job that will perform code stability analysis
 - Add a downstream Jenkins job that will perform code quality analysis
-- If any of the steps fails a Slack and Email notification should be sent
+- If any of the steps fail a Slack and Email notification should be sent
 - Also enable quality check reporting in Jenkins & Sonarqube
 
 ### Jenkins Job with Commit
@@ -29,3 +29,18 @@ In this lab we will explore how we can implement Continuous Integration using Je
 - Enable the Github Webhook Trigger
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-github-webhook-trigger.png)
+
+### Code Stability Downstream Job
+
+- Create a freestyle Job name with "Code Stability" and add your forked Github repo under the SCM section.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-code-checkout.png)
+
+- Add this section in "Execute Shell"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-execute-shell-code-stability.png)
+
+- Again Configure the "Code Checkout" and go to "Post-build Actions" and click on Build other Projects
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-code-stability-post.png)
+
