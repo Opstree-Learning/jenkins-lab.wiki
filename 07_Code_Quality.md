@@ -44,3 +44,23 @@ In this lab we will explore how we can implement Continuous Integration using Je
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-code-stability-post.png)
 
+
+### Code Quality Downstream Job
+
+- Create a freestyle Job name with "Code Quality" and add your forked Github repo under the SCM section.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-code-checkout.png)
+
+- Add this section in "Execute Shell"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-code-quality-execute-shell.png)
+
+- Again Configure the "Code Checkout" and go to "Post-build Actions" and click on Build other Projects
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-code-quality-post.png)
+
+- Go to Manage-Jenkins-> Manage Plugin and search warnings-ng and install without restart
+
+- Configure the "Code Quality" job and go "Post-build Actions" and select "Record compiler warnings and static analysis reports"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-checkstyle-report.png)
