@@ -90,3 +90,15 @@ cat ~/.ssh/id_rsa
 #!/bin/bash
 echo "${NODE_NAME}"
 ```
+
+### Adding time duration on slave
+
+- Go to Manage Jenkins > Manage, Nodes and Clouds and select the slave which we have added
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slaves.png)
+
+- Click on the Configure button on the left-hand side
+
+- Change the availability settings like this
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slave-uptime.png)
