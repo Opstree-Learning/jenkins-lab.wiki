@@ -76,3 +76,17 @@ cat ~/.ssh/id_rsa
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slave-executors.png)
 
+### Jenkins Job to print Node name
+
+- Create a freestyle job with the name "Slave Identifier"
+
+- Go to Build and add step "Execute Shell"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slave-execute-shell.png)
+
+- Paste this snippet in the "Execute Shell" block
+
+```shell
+#!/bin/bash
+echo "${NODE_NAME}"
+```
