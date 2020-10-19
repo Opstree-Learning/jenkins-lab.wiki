@@ -52,3 +52,16 @@ http://your_jenkins_url:8080/restart
 
 - Try to login with the user and see the changes
 
+### Dev User with Edit Access on Job
+
+- Go to Manage Jenkins > Configure Global Security and go to the Authorization section and select "Project-based Matrix Authorization Strategy"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-project-access.png)
+
+- Create a freestyle job with the name "Role Testing" and while configuring it check "Enable project-based security"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-project-based-dev-user.png)
+
+- Login with Dev user and validate the access
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-project-dev-user-validate.png)
