@@ -9,7 +9,7 @@ In this lab we will create a Jenkins Declarative Pipeline exploring basic elemen
 - Add a stage to print success/failure message
 - Update the pipeline to execute every 5 minutes
 - Ensure that if the pipeline is running for more than a minute it should fail.
-- In this lab, we will create a Jenkins Declarative Pipeline exploring basic elements of the pipeline 
+
 
 ### Hello World Job
 
@@ -22,22 +22,63 @@ In this lab we will create a Jenkins Declarative Pipeline exploring basic elemen
 - Configure the job and go to the "Pipeline" section and paste this snippet
 
 ```groovy
-node("master") {
-    echo "Hello World"
+pipeline {
+    agent any
+    stages {
+        stage("Printing hello world") {
+            steps {
+                echo "Hello World"
+            }
+        }
+    }
 }
 ```
 
 ### Parameter in Jenkins Pipeline
 
-- Configure the Job and Add parameter in Jenkins with "NAME"
+- Configure the Job and Add paramater in Jenkins with "NAME"
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-pipeline-parameter.png)
 
 - Go to the "Pipeline" section and paste this snippet
 
 ```groovy
-node("master") {
-    echo "Hello ${NAME}"
+pipeline {
+    agent any
+    stages {
+        stage("Printing hello world") {
+            steps {
+                echo "Hello ${NAME}"
+            }
+        }
+    }
 }
 ```
 
+### Printing Secret in Jenkins Pipeline
+
+- Create a credential in Jenkins with secret text.
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-secret-text.png)
+
+- Add another stage to print credentials
+
+```groovy
+pipeline {
+    agent any
+    stages {
+        stage("Printing hello world") {
+            steps {
+                echo "Hello ${NAME}"
+            }
+        }
+        stage("Printing credential") {
+            steps {
+                withCredentials([string(credentialsId: 'tony', variable: 'secrettext')]) {
+                    echo "${secrettext}"
+                }
+            }
+        } 
+    }
+}
+```
