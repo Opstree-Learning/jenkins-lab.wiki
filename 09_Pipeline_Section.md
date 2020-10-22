@@ -1,3 +1,5 @@
+## Pipeline Sections
+
 In this lab we will create a Jenkins Declarative Pipeline exploring basic elements of the pipeline :
 
 - Create a Jenkins pipeline that will print Hello World 
@@ -8,3 +10,34 @@ In this lab we will create a Jenkins Declarative Pipeline exploring basic elemen
 - Update the pipeline to execute every 5 minutes
 - Ensure that if the pipeline is running for more than a minute it should fail.
 - In this lab, we will create a Jenkins Declarative Pipeline exploring basic elements of the pipeline 
+
+### Hello World Job
+
+- Install these plugins first:-
+
+    - Pipeline Utility Steps
+
+- Create a new Pipeline Porject named "hello-world-pipeline"
+
+- Configure the job and go to the "Pipeline" section and paste this snippet
+
+```groovy
+node("master") {
+    echo "Hello World"
+}
+```
+
+### Parameter in Jenkins Pipeline
+
+- Configure the Job and Add parameter in Jenkins with "NAME"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-pipeline-parameter.png)
+
+- Go to the "Pipeline" section and paste this snippet
+
+```groovy
+node("master") {
+    echo "Hello ${NAME}"
+}
+```
+
