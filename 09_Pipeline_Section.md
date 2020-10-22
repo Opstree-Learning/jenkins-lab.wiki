@@ -162,3 +162,54 @@ pipeline {
     }
 }
 ```
+
+### Pipeline Execution at every 5 minutes
+
+- Configure the job and go to build triggers and these setting
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-build-periodically.png)
+
+- Go to the "Pipeline" section and paste this snippet
+
+```groovy
+pipeline {
+    agent any
+    options {
+        timeout(time: 1, unit: 'MINUTES') 
+    }
+    stages {
+        stage("Printing hello world") {
+            steps {
+                echo "Hello ${NAME}"
+            }
+        }
+        stage("Printing credential") {
+            steps {
+                withCredentials([string(credentialsId: 'tony', variable: 'secrettext')]) {
+                    echo "${secrettext}"
+                }
+            }
+        }
+        stage("Pipeline status Input") {
+            steps{
+                script {
+                    jobStatus = input message: '', parameters: [choice(choices: ['Success', 'Failure'], description: '', name: 'Status')]
+                    if("${jobStatus}" == "Success") {
+                        echo "I am continuing"
+                    } else {
+                        error 'I am killing'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        success {
+            echo "Job is successful"
+        }
+        failure {
+            echo "Job is unsuccessful"
+        }
+    }
+}
+```
