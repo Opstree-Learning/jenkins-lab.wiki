@@ -64,3 +64,29 @@ In this lab we will explore how we can implement Continuous Integration using Je
 - Configure the "Code Quality" job and go "Post-build Actions" and select "Record compiler warnings and static analysis reports"
 
 ![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-checkstyle-report.png)
+
+### Slack and Email Notification
+
+- Go to the Manage Jenkins > Manage Plugins and install "Email Extended Template" and "Slack Notification" template
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-email-plugin.png)
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slack-notification.png)
+
+- Go to the Manage Jenkins > Configure System > Extended E-mail Notification and ask the trainer for SMTP details and configure it like this
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-email-config2.png)
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-email-config.png)
+
+- Go to the Manage Jenkins > Configure System > Slack and ask the trainer for slack details and configure it like this
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slack-config.png)
+
+- Go to "Code Checkout" job and go to post-build action and add "Editable Email Notification"
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-email-trigger.png)
+
+- Also, add Slack Notification in a post-build action
+
+![](https://github.com/Opstree-Learning/jenkins-lab/blob/master/screenshots/jenkins-slack-trigger.png)
