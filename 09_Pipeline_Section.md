@@ -82,3 +82,83 @@ pipeline {
     }
 }
 ```
+
+### Job Success and Failure Input
+
+- Go to the "Pipeline" section and paste this snippet
+
+```groovy
+pipeline {
+    agent any
+    stages {
+        stage("Printing hello world") {
+            steps {
+                echo "Hello ${NAME}"
+            }
+        }
+        stage("Printing credential") {
+            steps {
+                withCredentials([string(credentialsId: 'tony', variable: 'secrettext')]) {
+                    echo "${secrettext}"
+                }
+            }
+        }
+        stage("Pipeline status Input") {
+            steps{
+                script {
+                    jobStatus = input message: '', parameters: [choice(choices: ['Success', 'Failure'], description: '', name: 'Status')]
+                    if("${jobStatus}" == "Success") {
+                        echo "I am continuing"
+                    } else {
+                        error 'I am killing'
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+### Pipeline Post Analysis
+
+- Go to the "Pipeline" section and paste this snippet
+
+```groovy
+pipeline {
+    agent any
+    stages {
+        stage("Printing hello world") {
+            steps {
+                echo "Hello ${NAME}"
+            }
+        }
+        stage("Printing credential") {
+            steps {
+                withCredentials([string(credentialsId: 'tony', variable: 'secrettext')]) {
+                    echo "${secrettext}"
+                }
+            }
+        }
+        stage("Pipeline status Input") {
+            steps{
+                script {
+                    jobStatus = input message: '', parameters: [choice(choices: ['Success', 'Failure'], description: '', name: 'Status')]
+                    if("${jobStatus}" == "Success") {
+                        echo "I am continuing"
+                    } else {
+                        error 'I am killing'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        success {
+            echo "Job is successful"
+        }
+        failure {
+            echo "Job is unsuccessful"
+        }
+    }
+}
+```
