@@ -134,3 +134,53 @@ def codeCoverage(dir) {
 }
 ```
 
+### Main Function
+
+- Configure "Scripted Pipeline CI" and add this snippet
+
+```groovy
+node("master") {
+    executeCIPipeline(
+        "https://github.com/Opstree-Learning/jenkins-lab",
+        "master",
+        "SampleJavaWebApp"
+    )
+}
+
+def executeCIPipeline(gitUrl, gitBranch, dir) {
+    codeCheckout(
+        "${gitUrl}",
+        "${gitBranch}"
+    )
+    codeStability("${dir}")
+    codeQuality("${dir}")
+    codeCoverage("${dir}")
+}
+
+def codeCheckout(gitUrl, gitBranch) {
+    stage("Clonning codebase") {
+        git branch: "${gitBranch}", 
+        url: "${gitUrl}"
+    }
+}
+
+def codeStability(dir) {
+    stage("Code stability") {
+        sh "cd ${dir}; mvn clean package"
+    }
+}
+
+def codeQuality(dir) {
+    stage("Code quality") {
+        sh "cd ${dir}; mvn checkstyle:checkstyle"
+        recordIssues(tools: [checkStyle()])
+    }
+}
+
+def codeCoverage(dir) {
+    stage("Code coverage") {
+        sh "cd ${dir}; mvn cobertura:cobertura"
+        cobertura autoUpdateHealth: false, autoUpdateStability: false, coberturaReportFile: '**/target/site/cobertura/coverage.xml', conditionalCoverageTargets: '70, 0, 0', failUnhealthy: false, failUnstable: false, lineCoverageTargets: '80, 0, 0', maxNumberOfBuilds: 0, methodCoverageTargets: '80, 0, 0', onlyStable: false, sourceEncoding: 'ASCII', zoomCoverageChart: false
+    }
+}
+```
